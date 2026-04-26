@@ -1,3 +1,12 @@
 <Solution>
-  <Project Path="Fantasy/Fantasy.csproj" />
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+  </Folder>
+  <Project Path="src/EventBus/EventBus.csproj" />
+  <Project Path="src/IdentityService/IdentityService.csproj" />
+  <Project Path="src/CampaignService/CampaignService.csproj" />
+  <Project Path="src/CharacterService/CharacterService.csproj" />
+  <Project Path="src/NotesService/NotesService.csproj" />
+  <Project Path="src/Gateway/Gateway.csproj" />
+  <Project Path="src/Shared/Shared.csproj" Id="6ccdf80c-f2ed-4c31-9d1d-d5b8712c6fdd" />
 </Solution>

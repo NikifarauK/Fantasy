@@ -1,0 +1,79 @@
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: src/Gateway/Dockerfile
+    container_name: gateway
+    env_file:
+      - .env.local
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__Default: ${ConnectionStrings__Default}
+    ports:
+      - "5001:8080"
+    networks:
+      - rpg-net
+
+  identity-service:
+    build:
+      context: .
+      dockerfile: src/IdentityService/Dockerfile
+    container_name: identity-service
+    env_file:
+      - .env.local
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__Default: ${ConnectionStrings__Default}
+    ports:
+      - "5002:8080"
+    networks:
+      - rpg-net
+
+  campaign-service:
+    build:
+      context: .
+      dockerfile: src/CampaignService/Dockerfile
+    container_name: campaign-service
+    env_file:
+      - .env.local
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__Default: ${ConnectionStrings__Default}
+    ports:
+      - "5003:8080"
+    networks:
+      - rpg-net
+
+  character-service:
+    build:
+      context: .
+      dockerfile: src/CharacterService/Dockerfile
+    container_name: character-service
+    env_file:
+      - .env.local
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__Default: ${ConnectionStrings__Default}
+    ports:
+      - "5004:8080"
+    networks:
+      - rpg-net
+
+  notes-service:
+    build:
+      context: .
+      dockerfile: src/NotesService/Dockerfile
+    container_name: notes-service
+    env_file:
+      - .env.local
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__Default: ${ConnectionStrings__Default}
+    ports:
+      - "5005:8080"
+    networks:
+      - rpg-net
+
+networks:
+  rpg-net:
+    name: rpg-net
